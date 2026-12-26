@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ttlab-skills",
+  "description": "TTlab® public skills for Claude Code and Codex",
+  "owner": {
+    "name": "TTlab®"
+  },
+  "plugins": [
+    {
+      "name": "cv",
+      "description": "Creates and updates a CV in Markdown, in one or more languages, with a register of the evidence behind every entry.",
+      "source": "./plugins/cv"
+    }
+  ]
+}

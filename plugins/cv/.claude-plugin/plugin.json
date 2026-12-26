@@ -1,0 +1,16 @@
+{
+  "name": "cv",
+  "version": "1.0.0",
+  "description": "Creates and updates a CV in Markdown, in one or more languages, with a register of the evidence behind every entry.",
+  "author": {
+    "name": "Franco Tampieri"
+  },
+  "homepage": "https://github.com/TTlab-Research/skills",
+  "repository": "https://github.com/TTlab-Research/skills",
+  "license": "MIT",
+  "keywords": [
+    "cv",
+    "resume",
+    "markdown"
+  ]
+}
