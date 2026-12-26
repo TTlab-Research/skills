@@ -1,9 +1,9 @@
 ---
 name: cv
-description: "Creates or updates a curriculum vitae (CV, resume) in Markdown, in one or more languages, from an existing CV, a LinkedIn data export or the person's answers, and keeps a register with the evidence for every entry. Use when asked to create, compile, translate, update or prepare a CV or resume for sending, or to add an experience, a qualification or a certification."
+description: "Creates or updates a curriculum vitae (CV, resume) in Markdown, in one or more languages, from an existing CV, a LinkedIn data export or the person's answers, and keeps a register with the evidence for every entry. Also prepares a tailored CV and a cover letter or email for a job posting. Use when asked to create, compile, translate, update, tailor or prepare a CV or resume for sending, to write a cover letter or an application email, or to add an experience, a qualification or a certification."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # cv
@@ -27,6 +27,7 @@ are none, ask.
 | `/cv compile in German` | adds a language to an existing CV |
 | `/cv update` | looks for news in the sources and proposes what to add or change |
 | `/cv update add certification X` | changes only the entries named |
+| `/cv apply` | from a job posting, prepares a tailored CV and a cover letter or email |
 
 With `/cv` alone, ask what is needed. `/cv compile` without a language does not rewrite an existing CV: suggest `update` or a new language.
 
@@ -89,6 +90,42 @@ Work on a copy, never on the originals. Ask where to save it; if the person has 
 Remove the unticked entries, skills and languages included, and `status`, then list to the person what was removed. `control.md` is never
 copied.
 
+## Apply (`apply`)
+
+Prepares the documents for one job posting. It sends nothing and does not touch the originals. If the person wants only the letter, the email
+or the CV, prepare only that.
+
+1. Get the posting: pasted text, a file, or a link given by the person. If the page cannot be read, or is on LinkedIn, ask for the text.
+   Without a posting, ask for the company, the role and what the company needs, and use only that.
+2. Work in the language of the posting, unless the person asks for another. If there is no CV in that language, propose adding it first.
+3. Show a table with the main requirements, each with the code of the entry that covers it and whether it is ticked, or "missing". No scores or
+   percentages. An unticked entry is not used until the person ticks it.
+4. Ask in one go, then wait: why this company and this role; how to treat the missing requirements; letter or email; the recipient, if known;
+   whatever the posting asks to state, such as availability or salary. Do not suggest a motivation as if it were the person's.
+5. Write the files in `applications/<company>-<role>/` inside the CV folder: `cv.<code>.md`, and `letter.<code>.md` or `email.<code>.md`. If
+   the folder exists, ask before overwriting.
+6. Check every sentence of both files: each fact comes from a ticked entry, the posting or an answer from the person. Remove what has no
+   source. If the agent can start a separate reviewer, give it only the posting, the new files and the originals.
+7. Report what was moved, reworded or left out of the CV, and the requirements that stay uncovered. If an answer contains a new career fact,
+   propose `update`: do not add it only to the copy.
+
+**Tailored CV.** Start from the copy described in "Deliver".
+
+- Allowed: rewrite the summary with facts already in the CV; reorder skills and the points inside an experience; leave out points and skills
+  that do not matter for the role; use the word of the posting when it means exactly the same thing.
+- Not allowed: change dates, roles, figures or levels; remove or reorder experiences; add a skill because the posting asks for it.
+
+**Letter.** At most 400 words, in four parts: the role and the reason for applying; the two strongest matches, each with a fact; why this
+company, in the person's own terms; a closing that proposes a conversation. It does not repeat the CV as a list. If the facts are few, it stays short: no
+sentence is added to reach a length.
+
+**Email.** Subject line and at most 150 words: the role, the strongest match, the reason, the attached documents.
+
+In both: the tone follows the posting, a missing requirement is never presented as met, and nothing is said about the company that the posting
+or the person did not say. What is not in the CV is unknown, not absent: write that the person lacks something only if they said so. Dates are
+written as in running text ("since July 2019"), not in the `MM/YYYY` form. Leave out praise and adjectives that carry no fact. An unknown recipient gets the neutral greeting of that
+language, not a placeholder.
+
 ## Sources
 
 | Source | How to use it |
@@ -97,6 +134,7 @@ copied.
 | LinkedIn, data archive | The person downloads it from a computer: Settings & Privacy, Data privacy, "Download your data". Useful categories: Positions, Education, Skills, Certifications |
 | LinkedIn, profile PDF | The person saves it with "Save to PDF". LinkedIn states that only English characters are supported |
 | Other files (certificates, letters, lists) | The person names them. Read only those; do not search their folders |
+| Job posting | Only for `apply`. It says what the company asks for, never what the person has done |
 | The person's answers | Origin "answer from the person", with the date |
 
 Never read the LinkedIn profile automatically, by script or by browser: the user agreement forbids it (section 8.2). LinkedIn is a

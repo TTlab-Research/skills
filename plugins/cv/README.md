@@ -1,7 +1,7 @@
 # cv
 
 Creates and updates a curriculum vitae in Markdown, in one or more languages, and keeps a register of where every entry comes from and what
-proves it. It is for people who keep their CV as text files and work with an AI agent.
+proves it. From a job posting it prepares a tailored CV and a cover letter or email. It is for people who keep their CV as text files and work with an AI agent.
 
 ## Install
 
@@ -70,6 +70,19 @@ Both forms show the changes first and write only what you approve. With a file, 
 | a teaching activity that is not in the CV | a new entry to approve |
 
 Changes are made in every language at once.
+
+## Apply for a job
+
+```
+/cv apply. Folder: ./profile/cv, posting: ./posting.txt
+```
+
+You first get a table with what the posting asks for and which entry of your CV covers it, or "missing". There is no score. Then you are asked
+why you are interested in that company, how to treat what is missing, and whether you want a letter or a short email. The files go into
+`applications/<company>-<role>/`.
+
+The tailored CV reorders and selects what is already in your CV: dates, roles and figures stay the same and no experience is removed. Only
+entries you have ticked are used. Nothing is sent: read both files before you use them.
 
 ## The files
 

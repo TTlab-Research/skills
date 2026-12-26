@@ -4,7 +4,7 @@ Public skills for Claude Code and Codex, in the open [Agent Skills](https://agen
 
 | Plugin | What it does |
 |---|---|
-| [cv](plugins/cv/README.md) | creates and updates a CV in Markdown, in one or more languages, with a register of the evidence |
+| [cv](plugins/cv/README.md) | creates and updates a CV in Markdown, in one or more languages, with a register of the evidence; prepares a tailored CV and a cover letter for a job posting |
 
 ## Install
 
