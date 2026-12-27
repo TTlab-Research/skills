@@ -3,7 +3,7 @@ name: cv
 description: "Creates or updates a curriculum vitae (CV, resume) in Markdown, in one or more languages, from an existing CV, a LinkedIn data export or the person's answers, and keeps a register with the evidence for every entry. Also prepares a tailored CV and a cover letter or email for a job posting. Use when asked to create, compile, translate, update, tailor or prepare a CV or resume for sending, to write a cover letter or an email of introduction to an employer or a client, or to add an experience, a qualification or a certification."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # cv

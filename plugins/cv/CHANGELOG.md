@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.2.1 - 2026-12-27
+
+- Plugin icon.
+
 ## 1.2.0 - 2026-12-27
 
 - `letter`: from a pasted posting or request, writes only a letter or an email, for an employer or a client.
