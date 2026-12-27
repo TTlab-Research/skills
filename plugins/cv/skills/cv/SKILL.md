@@ -1,9 +1,9 @@
 ---
 name: cv
-description: "Creates or updates a curriculum vitae (CV, resume) in Markdown, in one or more languages, from an existing CV, a LinkedIn data export or the person's answers, and keeps a register with the evidence for every entry. Also prepares a tailored CV and a cover letter or email for a job posting. Use when asked to create, compile, translate, update, tailor or prepare a CV or resume for sending, to write a cover letter or an application email, or to add an experience, a qualification or a certification."
+description: "Creates or updates a curriculum vitae (CV, resume) in Markdown, in one or more languages, from an existing CV, a LinkedIn data export or the person's answers, and keeps a register with the evidence for every entry. Also prepares a tailored CV and a cover letter or email for a job posting. Use when asked to create, compile, translate, update, tailor or prepare a CV or resume for sending, to write a cover letter or an email of introduction to an employer or a client, or to add an experience, a qualification or a certification."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # cv
@@ -28,13 +28,16 @@ are none, ask.
 | `/cv update` | looks for news in the sources and proposes what to add or change |
 | `/cv update add certification X` | changes only the entries named |
 | `/cv apply` | from a job posting, prepares a tailored CV and a cover letter or email |
+| `/cv letter` | from a pasted posting or request, writes a cover letter or email, for an employer or a client |
 
-With `/cv` alone, ask what is needed. `/cv compile` without a language does not rewrite an existing CV: suggest `update` or a new language.
+With `/cv` alone, list these commands, one line each, and ask which one is needed. `/cv compile` without a language does not
+rewrite an existing CV: suggest `update` or a new language.
 
 ## Files
 
 They live in one folder chosen by the person: one `cv.<code>.md` per language and a single `control.md`. The templates are in
-[assets/](assets/). A placeholder has the form `[?description]`. Before writing, ask for the folder and check whether the files exist:
+[assets/](assets/). A placeholder has the form `[?description]`. Use the folder the person names; if
+they name none, the current folder or its `cv/` subfolder when it contains `control.md`; otherwise ask. Check whether the files exist:
 
 - **missing**: create them from scratch by copying the templates;
 - **present**: change only the entries involved; do not rewrite or reorder the rest.
@@ -90,21 +93,25 @@ Work on a copy, never on the originals. Ask where to save it; if the person has 
 Remove the unticked entries, skills and languages included, and `status`, then list to the person what was removed. `control.md` is never
 copied.
 
-## Apply (`apply`)
+## Apply (`apply`, `letter`)
 
-Prepares the documents for one job posting. It sends nothing and does not touch the originals. If the person wants only the letter, the email
-or the CV, prepare only that.
+Prepares the documents for one job or one client. It sends nothing and does not touch the originals. `apply` writes the tailored CV and a
+letter or an email; `letter` follows the same steps but writes only the letter or the email.
 
-1. Get the posting: pasted text, a file, or a link given by the person. If the page cannot be read, or is on LinkedIn, ask for the text.
-   Without a posting, ask for the company, the role and what the company needs, and use only that.
+1. Get the posting or the client's request: text pasted with the command, a file, or a link given by the person. If the page
+   cannot be read, or is on LinkedIn, ask for the text.
+   Without one, ask for the company, the role or assignment and what it needs, and use only that. If it is not clear whether this is a job
+   or an assignment for a client, ask.
 2. Work in the language of the posting, unless the person asks for another. If there is no CV in that language, propose adding it first.
 3. Show a table with the main requirements, each with the code of the entry that covers it and whether it is ticked, or "missing". No scores or
    percentages. An unticked entry is not used until the person ticks it.
-4. Ask in one go, then wait: why this company and this role; how to treat the missing requirements; letter or email; the recipient, if known;
-   whatever the posting asks to state, such as availability or salary. Do not suggest a motivation as if it were the person's.
-5. Write the files in `applications/<company>-<role>/` inside the CV folder: `cv.<code>.md`, and `letter.<code>.md` or `email.<code>.md`. If
-   the folder exists, ask before overwriting.
-6. Check every sentence of both files: each fact comes from a ticked entry, the posting or an answer from the person. Remove what has no
+4. Ask in one go, then wait, leaving out what the person has already said: letter or email; why this company and this role or assignment; how
+   to treat the missing requirements; the recipient, if known; whatever the posting asks to state, such as availability or salary. Do not suggest a motivation as if it were the person's.
+5. Write in `applications/<company>-<role>/` inside the CV folder. If a file already exists, ask before overwriting it.
+   - `apply`: `cv.<code>.md`, and `letter.<code>.md` or `email.<code>.md`;
+   - `letter`: only `letter.<code>.md` or `email.<code>.md`. If the text mentions an attached CV, remind the person that the copy to send
+     still has to be prepared.
+6. Check every sentence of the files written: each fact comes from a ticked entry, the posting or an answer from the person. Remove what has no
    source. If the agent can start a separate reviewer, give it only the posting, the new files and the originals.
 7. Report what was moved, reworded or left out of the CV, and the requirements that stay uncovered. If an answer contains a new career fact,
    propose `update`: do not add it only to the copy.
@@ -116,15 +123,19 @@ or the CV, prepare only that.
 - Not allowed: change dates, roles, figures or levels; remove or reorder experiences; add a skill because the posting asks for it.
 
 **Letter.** At most 400 words, in four parts: the role and the reason for applying; the two strongest matches, each with a fact; why this
-company, in the person's own terms; a closing that proposes a conversation. It does not repeat the CV as a list. If the facts are few, it stays short: no
-sentence is added to reach a length.
+company, in the person's own terms; a closing that proposes a conversation. It does not repeat the CV as a list. If the facts are few, it
+stays short: no sentence is added to reach a length.
 
 **Email.** Subject line and at most 150 words: the role, the strongest match, the reason, the attached documents.
 
-In both: the tone follows the posting, a missing requirement is never presented as met, and nothing is said about the company that the posting
+**For a client.** The person offers a service and is not applying for a post. Start from what the client needs, then the most similar work
+already done, then propose a meeting. Add prices, times or commitments only if the person gives them. Employers and
+clients named in a ticked entry can be named. If a name is left out, describe the company only with what that entry says.
+
+In all of them: the tone follows the posting, a missing requirement is never presented as met, and nothing is said about the company that the posting
 or the person did not say. What is not in the CV is unknown, not absent: write that the person lacks something only if they said so. Dates are
-written as in running text ("since July 2019"), not in the `MM/YYYY` form. Leave out praise and adjectives that carry no fact. An unknown recipient gets the neutral greeting of that
-language, not a placeholder.
+written as in running text ("since July 2019"), not in the `MM/YYYY` form. Leave out praise and adjectives that carry no fact. An unknown
+recipient gets the neutral greeting of that language, not a placeholder.
 
 ## Sources
 

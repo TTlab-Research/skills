@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.2.0 - 2026-12-27
+
+- `letter`: from a pasted posting or request, writes only a letter or an email, for an employer or a client.
+- The CV folder is found on its own when it is the current folder or its `cv/` subfolder.
+- `/cv` alone lists the commands.
+
 ## 1.1.0 - 2026-12-26
 
 - `apply`: from a job posting, shows which entries cover each requirement, then prepares a tailored copy of the CV and a cover letter or

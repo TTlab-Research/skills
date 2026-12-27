@@ -1,6 +1,6 @@
 {
   "name": "cv",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Creates and updates a CV in Markdown, in one or more languages, with a register of the evidence behind every entry. Prepares a tailored CV and a cover letter or email for a job posting.",
   "author": {
     "name": "Franco Tampieri"

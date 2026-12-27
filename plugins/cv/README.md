@@ -1,7 +1,8 @@
 # cv
 
 Creates and updates a curriculum vitae in Markdown, in one or more languages, and keeps a register of where every entry comes from and what
-proves it. From a job posting it prepares a tailored CV and a cover letter or email. It is for people who keep their CV as text files and work with an AI agent.
+proves it. From a job posting it prepares a tailored CV and a cover letter or email. It is for people
+who keep their CV as text files and work with an AI agent.
 
 ## Install
 
@@ -83,6 +84,27 @@ why you are interested in that company, how to treat what is missing, and whethe
 
 The tailored CV reorders and selects what is already in your CV: dates, roles and figures stay the same and no experience is removed. Only
 entries you have ticked are used. Nothing is sent: read both files before you use them.
+
+## Write a letter or an email
+
+Copy the job posting, or the request of a client, and paste it after the command:
+
+```
+/cv letter
+We are looking for a quality manager for our laboratory in Bologna. Requirements: ...
+```
+
+You see which entries of your CV cover each requirement, then you are asked what the CV cannot say: letter or email, why you are interested,
+how to treat what is missing. If you already know, write it: `/cv letter email, for a client`. A file or a link works too, and without a posting
+it is enough to say the company, the role and what it needs.
+
+| For | The text |
+|---|---|
+| an employer | applies for the post, with your two strongest matches |
+| a client | starts from their need, says what similar work you have done, proposes a meeting |
+
+The CV folder is found on its own if it is the current folder or its `cv/` subfolder; otherwise name it. Only the letter or the email is
+written: for a tailored CV to attach, use `/cv apply`.
 
 ## The files
 
